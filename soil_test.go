@@ -509,6 +509,39 @@ func TestParentResourceURLSymbolic(t *testing.T) {
 	}
 }
 
+func TestHyphaAsLinkAndAsDereferenceCloneSharedFields(t *testing.T) {
+	hypha, err := (&Soil{}).Hypha("*pkg:$?var=services[name:main]&category=main&command=hello")
+	if err != nil {
+		t.Fatalf("Hypha returned error: %v", err)
+	}
+
+	link := hypha.AsLink()
+	delete(link.AdditionalProps, "category")
+	if _, ok := hypha.AdditionalProps["category"]; !ok {
+		t.Fatal("AsLink AdditionalProps mutation affected original")
+	}
+
+	deref := hypha.AsDereference()
+	delete(deref.AdditionalProps, "command")
+	if _, ok := hypha.AdditionalProps["command"]; !ok {
+		t.Fatal("AsDereference AdditionalProps mutation affected original")
+	}
+
+	if len(hypha.ResourcePath.Segments) == 0 {
+		t.Fatal("expected resource path segments")
+	}
+	link.ResourcePath.Segments[0].Name = "mutated"
+	if hypha.ResourcePath.Segments[0].Name == "mutated" {
+		t.Fatal("AsLink ResourcePath mutation affected original")
+	}
+
+	module := hypha.ModuleURL()
+	delete(module.AdditionalProps, "category")
+	if _, ok := hypha.AdditionalProps["category"]; !ok {
+		t.Fatal("ModuleURL AdditionalProps mutation affected original")
+	}
+}
+
 func TestParentResourceURLNoResourcePath(t *testing.T) {
 	const url = "pkg:golang/github.com/ahmetson/hello-world#main"
 	parent, ok := ParentResourceURL(url)

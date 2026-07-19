@@ -3,6 +3,7 @@ package mushroom
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"sort"
 	"strconv"
 	"strings"
@@ -378,15 +379,78 @@ type Hypha struct {
 	URL             bool // if path has `pkg:` prefixed its a mushroom url. Otherwise its just a symbol
 }
 
+func cloneAdditionalProps(m map[string]string) map[string]string {
+	if len(m) == 0 {
+		return nil
+	}
+	return maps.Clone(m)
+}
+
+func cloneResourceCall(c *ResourceCall) *ResourceCall {
+	if c == nil {
+		return nil
+	}
+	out := &ResourceCall{Name: c.Name}
+	if len(c.Args) > 0 {
+		out.Args = make([]ResourceScalar, len(c.Args))
+		for i, arg := range c.Args {
+			out.Args[i] = cloneResourceScalar(arg)
+		}
+	}
+	return out
+}
+
+func cloneResourceScalar(s ResourceScalar) ResourceScalar {
+	out := ResourceScalar{Kind: s.Kind, Key: s.Key, Value: s.Value}
+	if s.Call != nil {
+		out.Call = cloneResourceCall(s.Call)
+	}
+	return out
+}
+
+func cloneResourcePathSegment(seg ResourcePathSegment) ResourcePathSegment {
+	out := ResourcePathSegment{Name: seg.Name}
+	if len(seg.Scalars) > 0 {
+		out.Scalars = make([]ResourceScalar, len(seg.Scalars))
+		for i, scalar := range seg.Scalars {
+			out.Scalars[i] = cloneResourceScalar(scalar)
+		}
+	}
+	if seg.Call != nil {
+		out.Call = cloneResourceCall(seg.Call)
+	}
+	return out
+}
+
+func cloneResourcePath(p ResourcePath) ResourcePath {
+	if len(p.Segments) == 0 {
+		return p
+	}
+	segs := make([]ResourcePathSegment, len(p.Segments))
+	for i, seg := range p.Segments {
+		segs[i] = cloneResourcePathSegment(seg)
+	}
+	return ResourcePath{Raw: p.Raw, Segments: segs}
+}
+
 // AsLink returns a copy of the hypha with the dereference flag cleared.
 // If the hypha is not a URL it is returned unchanged.
 func (h Hypha) AsLink() Hypha {
 	if !h.URL {
 		return h
 	}
-	h.Dereference = false
-	h.DereferenceType = ""
-	return h
+	return Hypha{
+		Path:            h.Path,
+		Type:            h.Type,
+		PackageID:       h.PackageID,
+		ModuleID:        h.ModuleID,
+		AdditionalProps: cloneAdditionalProps(h.AdditionalProps),
+		URL:             true,
+		ResourceKind:    h.ResourceKind,
+		ResourcePath:    cloneResourcePath(h.ResourcePath),
+		Dereference:     false,
+		DereferenceType: "",
+	}
 }
 
 // AsDereference returns a copy of the hypha with the dereference flag set.
@@ -396,13 +460,22 @@ func (h Hypha) AsDereference(dt ...DereferenceType) Hypha {
 	if !h.URL {
 		return h
 	}
-	h.Dereference = true
+	derefType := DereferenceTypeResource
 	if len(dt) > 0 {
-		h.DereferenceType = dt[0]
-	} else {
-		h.DereferenceType = DereferenceTypeResource
+		derefType = dt[0]
 	}
-	return h
+	return Hypha{
+		Path:            h.Path,
+		Type:            h.Type,
+		PackageID:       h.PackageID,
+		ModuleID:        h.ModuleID,
+		AdditionalProps: cloneAdditionalProps(h.AdditionalProps),
+		URL:             true,
+		ResourceKind:    h.ResourceKind,
+		ResourcePath:    cloneResourcePath(h.ResourcePath),
+		Dereference:     true,
+		DereferenceType: derefType,
+	}
 }
 
 // ModuleURL returns a copy of the hypha stripped to its module-level identity:
@@ -418,7 +491,7 @@ func (h Hypha) ModuleURL() Hypha {
 		Type:            h.Type,
 		PackageID:       h.PackageID,
 		ModuleID:        h.ModuleID,
-		AdditionalProps: h.AdditionalProps,
+		AdditionalProps: cloneAdditionalProps(h.AdditionalProps),
 	}
 }
 
