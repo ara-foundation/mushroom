@@ -1,10 +1,10 @@
 # MushroomURL
 
-MushroomURL is the opposite of the Web URL. When your document has a web URL, you can visit it via a browser. 
+MushroomURL is the opposite of the Web URL. On the web page, you can visit it via a browser. 
 
-Mushroom URLs add a dereferences with the: `*link`.  The browser will dereference `*` and embed its value right in the document. You don't have to browse the links.
+Mushroom URLs adds a dereferences along the link. It has `*link prefix`.  When a mushroom substrate reads a document with dereference, he fetches the data and embeds where that link supposed to be.
 
-Another important distinction is, mushroom URLs intended for code, whereas web URLs are intended for data.
+Another important distinction is, mushroom URLs intended for software to software communication, whereis web URLs meant for data.
 
 ## Schema
 
@@ -26,10 +26,11 @@ You just add the `*` dereference operator in the beginning of module.
 
 The dereference of the resources can be in a two way:
 
-`pkg:type/package#module?***resource-kind**=resource-path&key=value`.
-`***pkg**:type/package#module?resource-kind=resource-path&key=value`.
+`pkg:type/package#module?resource-kind=resource-path&key=value`. 
 
-You just add the `*` dereference operator in the beginning of the Mushrom URL or before `resource-kind`.
+`*pkg:type/package#module?resource-kind=resource-path&key=value`.
+
+You just add the `*` dereference operator in the beginning of the Mushrom URL or before `module`.
 
 ### UTF-8 And Trimming
 
