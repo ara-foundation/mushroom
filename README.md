@@ -6,6 +6,8 @@ Mushroom URLs adds a dereferences along the link. It has `*link prefix`.  When a
 
 Another important distinction is, mushroom URLs intended for software to software communication, whereis web URLs meant for data.
 
+> This implementation has 0 dependency
+
 ## Schema
 
 Mushroom URLs are a slightly edited form of [Package URLs](https://github.com/package-url/purl-spec).
