@@ -698,13 +698,14 @@ func (hypha Hypha) String() string {
 	builder.WriteString(packageID)
 
 	moduleID := hypha.ModuleID
-	if moduleID != "" {
-		builder.WriteString("#")
-		if hypha.Dereference && hypha.DereferenceType == DereferenceTypeModule {
-			builder.WriteString("*")
-		}
-		builder.WriteString(moduleID)
+	if moduleID == "" {
+		moduleID = "$"
 	}
+	builder.WriteString("#")
+	if hypha.Dereference && hypha.DereferenceType == DereferenceTypeModule {
+		builder.WriteString("*")
+	}
+	builder.WriteString(moduleID)
 
 	resource := hypha.resourceString()
 	if resource != "" {
