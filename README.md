@@ -271,7 +271,7 @@ The substrates Mushroom URL is `pkg:json/$#$.json`. It means module name must en
 Tutorial:
 
 ```go
-import "github.com/ahmetson/mushroom/substrates/json_substrate"
+import "github.com/ara-foundation/mushroom/substrates/json_substrate"
 
 mycelium, _ := json_substrate.Root(`pkg:json/./substrates/json_substrate/#pilki.json`)
 handlerPath, _ := mycelium.Link(`pkg:$?var=services[$.first()].handlers[category: main]`) // get absolute path to main handler in pilki.json
@@ -291,7 +291,7 @@ Json substrates also doesn't support `object` nor `func` resource kinds. Only va
 `Sow` is the inverse: it takes a Go value (`data any`) and writes it to the same derived file path. If `data` is already a string it is written verbatim; any other value is JSON-marshalled first. The write is protected by an exclusive lock, preventing races with concurrent `Forage` or `Sow` calls.
 
 ```go
-import "github.com/ahmetson/mushroom/substrates/json_substrate"
+import "github.com/ara-foundation/mushroom/substrates/json_substrate"
 
 // Root forages the file and digests it in one step.
 mycelium, _ := json_substrate.Root("pkg:json/configs#app.json")

@@ -8,7 +8,7 @@ import (
 func TestHyphaDetectsMushroomURLAfterWhitespaceNormalization(t *testing.T) {
 	s := Soil{}
 
-	hypha, err := s.Hypha(" \t\n*\u200bpkg: json / github.com/ahmetson/hello-world # main ? func = greeting() & lang = en ")
+	hypha, err := s.Hypha(" \t\n*\u200bpkg: json / github.com/ara-foundation/hello-world # main ? func = greeting() & lang = en ")
 	if err != nil {
 		t.Fatalf("Hypha returned error: %v", err)
 	}
@@ -25,8 +25,8 @@ func TestHyphaDetectsMushroomURLAfterWhitespaceNormalization(t *testing.T) {
 	if hypha.Type != "json" {
 		t.Fatalf("Type = %q, want %q", hypha.Type, "json")
 	}
-	if hypha.PackageID != "github.com/ahmetson/hello-world" {
-		t.Fatalf("PackageID = %q, want %q", hypha.PackageID, "github.com/ahmetson/hello-world")
+	if hypha.PackageID != "github.com/ara-foundation/hello-world" {
+		t.Fatalf("PackageID = %q, want %q", hypha.PackageID, "github.com/ara-foundation/hello-world")
 	}
 	if hypha.ModuleID != "main" {
 		t.Fatalf("ModuleID = %q, want %q", hypha.ModuleID, "main")
@@ -89,7 +89,7 @@ func TestHyphaDetectsNonURL(t *testing.T) {
 }
 
 func TestHyphaParsesModuleLazyLoad(t *testing.T) {
-	hypha, _ := (&Soil{}).Hypha("pkg:golang/github.com/ahmetson/hello-world#*main?func=greeting()")
+	hypha, _ := (&Soil{}).Hypha("pkg:golang/github.com/ara-foundation/hello-world#*main?func=greeting()")
 
 	if !hypha.Dereference {
 		t.Fatal("Dereference = false, want true")
@@ -114,7 +114,7 @@ func TestHyphaStringReturnsFullPath(t *testing.T) {
 	hypha := Hypha{
 		URL:             true,
 		Type:            "golang",
-		PackageID:       "github.com/ahmetson/hello-world",
+		PackageID:       "github.com/ara-foundation/hello-world",
 		ModuleID:        "main",
 		Dereference:     true,
 		DereferenceType: DereferenceTypeResource,
@@ -126,7 +126,7 @@ func TestHyphaStringReturnsFullPath(t *testing.T) {
 		},
 	}
 
-	const want = "*pkg:golang/github.com/ahmetson/hello-world#main?func=greeting()&case=1&lang=en"
+	const want = "*pkg:golang/github.com/ara-foundation/hello-world#main?func=greeting()&case=1&lang=en"
 	if got := hypha.String(); got != want {
 		t.Fatalf("String() = %q, want %q", got, want)
 	}
@@ -356,9 +356,9 @@ func TestHyphaParsesOneHundredURLVariations(t *testing.T) {
 	s := Soil{}
 	types := []string{"golang", "json", "npm", "pypi"}
 	packages := []string{
-		"github.com/ahmetson/hello-world",
+		"github.com/ara-foundation/hello-world",
 		"$",
-		"@ahmetson/hello-world",
+		"@ara-foundation/hello-world",
 		"hello-world",
 		"/absolute-file-path/file-name.json",
 	}
@@ -543,7 +543,7 @@ func TestHyphaAsLinkAndAsDereferenceCloneSharedFields(t *testing.T) {
 }
 
 func TestParentResourceURLNoResourcePath(t *testing.T) {
-	const url = "pkg:golang/github.com/ahmetson/hello-world#main"
+	const url = "pkg:golang/github.com/ara-foundation/hello-world#main"
 	parent, ok := ParentResourceURL(url)
 	if ok {
 		t.Fatal("ok = true, want false")

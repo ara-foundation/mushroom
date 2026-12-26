@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/ahmetson/mushroom"
+	"github.com/ara-foundation/mushroom"
 )
 
 type Substrate struct {
