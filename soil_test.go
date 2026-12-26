@@ -46,8 +46,8 @@ func TestHyphaDetectsMushroomURLAfterWhitespaceNormalization(t *testing.T) {
 }
 
 func TestHyphaParsesAdditionalPropsWithoutResource(t *testing.T) {
-	const root = "/home/medet/noPerfection/service/examples/009-inproc-services"
-	url := "pkg:golang/github.com/noPerfection/service/examples/009-inproc-services/cmd/service#cmd/service?root=" + root
+	const root = "/example/inproc-services/root"
+	url := "pkg:golang/github.com/ara-foundation/pilki-showcase/tutorial/009-inproc-services/cmd/service#cmd/service?root=" + root
 
 	hypha, err := (&Soil{}).Hypha(url)
 	if err != nil {

@@ -457,12 +457,12 @@ func TestLinkRejectsURLWithoutWildcard(t *testing.T) {
 	}
 }
 
-func TestNoPerfectionMycelium(t *testing.T) {
-	raw, err := os.ReadFile("noPerfection.json")
+func TestPilkiMycelium(t *testing.T) {
+	raw, err := os.ReadFile("pilki.json")
 	if err != nil {
 		t.Fatalf("ReadFile: %v", err)
 	}
-	noPerfMycelium, err := digest("pkg:json$#noPerfection.json", string(raw))
+	noPerfMycelium, err := digest("pkg:json$#pilki.json", string(raw))
 	if err != nil {
 		t.Fatalf("Digest: %v", err)
 	}
@@ -653,8 +653,8 @@ func TestNoPerfectionMycelium(t *testing.T) {
 
 	// Non-dereference lambda in scalar position:
 	// (pkg:$?var=services[0].name) resolves to the link string
-	// "pkg:json$#noPerfection.json?var=services[0].name" and is substituted,
-	// producing services[pkg:json$#noPerfection.json?var=services[0].name].
+	// "pkg:json$#pilki.json?var=services[0].name" and is substituted,
+	// producing services[pkg:json$#pilki.json?var=services[0].name].
 	// The colon makes it a KeyValue filter with Key="pkg" — no service has
 	// that field, so Spore must fail.
 	if _, err = noPerfMycelium.Spore("*pkg:$?var=services[(pkg:$?var=services[0].name)]"); err == nil {
@@ -820,23 +820,23 @@ func TestNoPerfectionMycelium(t *testing.T) {
 	}
 }
 
-// noPerfMycelium is a test helper that loads noPerfection.json fresh each time
+// noPerfMycelium is a test helper that loads pilki.json fresh each time
 // so mutation tests start from a clean copy.
-func loadNoPerfection(t *testing.T) *Mycelium {
+func loadPilkiConfig(t *testing.T) *Mycelium {
 	t.Helper()
-	raw, err := os.ReadFile("noPerfection.json")
+	raw, err := os.ReadFile("pilki.json")
 	if err != nil {
-		t.Fatalf("ReadFile(noPerfection.json): %v", err)
+		t.Fatalf("ReadFile(pilki.json): %v", err)
 	}
-	m, err := digest("pkg:json$#noPerfection.json", string(raw))
+	m, err := digest("pkg:json$#pilki.json", string(raw))
 	if err != nil {
-		t.Fatalf("Digest(noPerfection.json): %v", err)
+		t.Fatalf("Digest(pilki.json): %v", err)
 	}
 	return m
 }
 
 func TestInoculateService(t *testing.T) {
-	m := loadNoPerfection(t)
+	m := loadPilkiConfig(t)
 
 	// Replace the first service (index 0) with a new map.
 	newFirst := map[string]any{"type": "Independent", "name": "replaced-first"}
@@ -878,7 +878,7 @@ func TestInoculateService(t *testing.T) {
 }
 
 func TestInoculateOutboundHandlers(t *testing.T) {
-	m := loadNoPerfection(t)
+	m := loadPilkiConfig(t)
 
 	// Overwrite the handlers array of the outbound named "hello-world" inside
 	// services[name:default-name-proxy].handlers[category:main].
@@ -917,7 +917,7 @@ func TestInoculateOutboundHandlers(t *testing.T) {
 }
 
 func TestGraftService(t *testing.T) {
-	m := loadNoPerfection(t)
+	m := loadPilkiConfig(t)
 
 	newSvc := map[string]any{"type": "Independent", "name": "grafted-service"}
 	if err := m.Graft("pkg:$?var=services", newSvc); err != nil {
@@ -939,7 +939,7 @@ func TestGraftService(t *testing.T) {
 }
 
 func TestPruneService(t *testing.T) {
-	m := loadNoPerfection(t)
+	m := loadPilkiConfig(t)
 
 	if err := m.Prune("pkg:$?var=services[name:entrypoint]"); err != nil {
 		t.Fatalf("Prune(services[name:entrypoint]): %v", err)
@@ -1122,7 +1122,7 @@ func TestInoculateMissingModuleReturnsError(t *testing.T) {
 }
 
 func TestGraftAndPruneOutbound(t *testing.T) {
-	m := loadNoPerfection(t)
+	m := loadPilkiConfig(t)
 
 	outboundPath := "pkg:$?var=services[name:default-name-proxy].handlers[category:main].outbounds"
 

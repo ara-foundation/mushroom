@@ -3,7 +3,7 @@
     {
       "type": "Proxy",
       "name": "default-name-proxy",
-      "module-url": "github.com/noPerfection/service/examples/009-single-process/proxy",
+      "module-url": "github.com/ara-foundation/pilki-showcase/tutorial/009-single-process/proxy",
       "handlers": [
         {
           "type": "SyncReplier",
@@ -39,7 +39,7 @@
     {
       "type": "Proxy",
       "name": "entrypoint",
-      "module-url": "github.com/noPerfection/service/examples/009-single-process/entrypoint",
+      "module-url": "github.com/ara-foundation/pilki-showcase/tutorial/009-single-process/entrypoint",
       "handlers": [
         {
           "type": "SyncReplier",
@@ -99,7 +99,7 @@
     {
       "type": "Independent",
       "name": "hello-world",
-      "module-url": "github.com/noPerfection/service/examples/009-single-process/hello",
+      "module-url": "github.com/ara-foundation/pilki-showcase/tutorial/009-single-process/hello",
       "handler-deps": [
         {
           "name": "main",

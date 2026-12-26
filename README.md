@@ -273,8 +273,8 @@ Tutorial:
 ```go
 import "github.com/ahmetson/mushroom/substrates/json_substrate"
 
-mycelium, _ := json_substrate.Root(`pkg:json/./substrates/json_substrate/#noPerfection.json`)
-handlerPath, _ := mycelium.Link(`pkg:$?var=services[$.first()].handlers[category: main]`) // get absolute path to main handler in noPerfection.json
+mycelium, _ := json_substrate.Root(`pkg:json/./substrates/json_substrate/#pilki.json`)
+handlerPath, _ := mycelium.Link(`pkg:$?var=services[$.first()].handlers[category: main]`) // get absolute path to main handler in pilki.json
 handlerData, _ := mycelium.Spore("*" + handlerPath) //dereference the handler
 handlerData, _ = mycelium.Fruit(handlerData) // If handler data has mushroom urls they are dereferenced in a recursive mannger. For example handlers.outbounds[0].handlers is a package url as well.
 ```
@@ -374,8 +374,3 @@ Run the test suite:
 ```sh
 go test ./...
 ```
-
-## License
-
-This project is released under the public domain via CC0 1.0 Universal.
-See [LICENSE](LICENSE).
